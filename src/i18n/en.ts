@@ -17,12 +17,19 @@ export const en = {
 
   // home
   homeYearTitle: 'Days left in {year}',
-  homeRemainingFull: '{n} days left',
+  homeRemainingFull: '{n} full days left',
   homeRemainingHalves: '({n} half-days)',
   homeUsed: 'Used',
   homeLeft: 'Left',
   homeLimit: 'Limit',
   homeOverLimit: 'You are over your limit by {n} days.',
+  homeOverLimitDay: 'Over the limit by {n} day',
+  homeOverLimitDays: 'Over the limit by {n} days',
+  homeAddEntry: 'Add entry',
+  ringLabel: '{n} days left of {limit}',
+  progressLabel: 'Share of the yearly limit',
+  disclaimerReadMore: 'Read more',
+  disclaimerShowLess: 'Show less',
   warning80: 'You have used 80% of your limit.',
   warning95: 'You have used 95% of your limit.',
   halfDaysUnit: '{n} half-days',
@@ -32,7 +39,8 @@ export const en = {
   forecastTitle: 'Forecast',
   forecastNone: 'No work logged yet',
   forecastBeyondYear: 'The limit should last until the end of the year',
-  forecastDate: 'At this pace your limit runs out around {date}',
+  forecastDate: 'At this pace the limit runs out around {date}',
+  monthNames: 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec',
   forecastExhausted: 'Your limit is used up for this year',
 
   // entry types
