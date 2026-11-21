@@ -71,3 +71,25 @@ button.link-button { border: 0; background: none; color: inherit; text-decoratio
   .disclaimer-toggle { display: none; }
   .home { max-width: 480px; margin: 0 auto; }
 }
+
+.entry-form { display: flex; flex-direction: column; gap: 12px; }
+.entry-form label, .entry-form .field { display: flex; flex-direction: column; gap: 4px; }
+.entry-form input, .entry-form select { min-height: 44px; font: inherit; }
+.weekday-picker { display: flex; gap: 6px; }
+.weekday { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; font: inherit; }
+.weekday.on { background: var(--green); color: #fff; }
+.hours-hint, .hint { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.form-error, .impact-over { margin: 0; color: var(--red); }
+.impact-warn { margin: 0; color: var(--yellow); }
+.form-actions { display: flex; gap: 8px; }
+.form-actions button, .history-actions button { min-height: 44px; padding: 0 16px; }
+
+.history-group h3 { margin: 16px 0 8px; }
+.history ul { margin: 0; padding: 0; list-style: none; }
+.history-row { padding: 12px; margin-bottom: 8px; border-radius: 10px; background: var(--panel); }
+.history-main, .history-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.history-meta { color: var(--muted); font-size: 0.9rem; }
+.history-cost { font-weight: 700; color: inherit; }
+.tag { font-size: 0.8rem; }
+.tag-not { color: var(--muted); }
+.history-actions { display: flex; gap: 8px; margin-top: 8px; }
