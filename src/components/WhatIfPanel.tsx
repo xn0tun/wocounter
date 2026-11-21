@@ -24,6 +24,7 @@ const ERROR_KEYS: Record<DraftError, Parameters<typeof t>[0]> = {
   'end-before-start': 'formErrorEndBeforeStart',
   'no-weekdays': 'formErrorNoWeekdays',
   'bad-hours': 'formErrorBadHours',
+  'range-too-long': 'formErrorRangeTooLong',
   'no-matching-days': 'formErrorNoMatchingDays',
 }
 

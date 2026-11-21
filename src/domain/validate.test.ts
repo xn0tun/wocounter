@@ -25,4 +25,13 @@ describe('validateEntry', () => {
     expect(r).toContain('bad-date')
     expect(r).not.toContain('end-before-start')
   })
+  it('bad date outside 2000-2100', () => {
+    expect(validateEntry({ ...GOOD, startDate: '1999-12-31', endDate: '2000-01-03' })).toContain('bad-date')
+    expect(validateEntry({ ...GOOD, startDate: '2101-01-01', endDate: '2101-01-05' })).toContain('bad-date')
+    expect(validateEntry({ ...GOOD, startDate: '2100-12-27', endDate: '2101-01-05' })).toContain('bad-date')
+  })
+  it('accepts exactly 3 years, rejects 3 years + 1 day', () => {
+    expect(validateEntry({ ...GOOD, startDate: '2026-03-02', endDate: '2029-03-02' })).toEqual([])
+    expect(validateEntry({ ...GOOD, startDate: '2026-03-02', endDate: '2029-03-03' })).toEqual(['range-too-long'])
+  })
 })

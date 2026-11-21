@@ -95,6 +95,10 @@ describe('state storage', () => {
     expect(failing(JSON.stringify(s))).toBe('Entry 3 has an invalid date range.')
   })
 
+  it('rejects an entry spanning more than 3 years', () => {
+    expect(failing(withEntry({ startDate: '2020-01-01', endDate: '2023-01-02' }))).toBe('Entry 1 spans more than 3 years.')
+  })
+
   it('ignores unknown fields and builds fresh objects', () => {
     const raw = { ...sample(), extra: 1, settings: { limitDays: 100, x: 2 }, entries: sample().entries.map((e) => ({ ...e, junk: true })) }
     const r = parseState(JSON.stringify(raw))

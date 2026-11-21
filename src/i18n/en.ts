@@ -75,6 +75,7 @@ export const en = {
   formErrorEndBeforeStart: 'The end date is before the start date.',
   formErrorNoWeekdays: 'Choose at least one weekday.',
   formErrorBadHours: 'Hours per day must be more than 0 and at most 24.',
+  formErrorRangeTooLong: 'The period can span at most 3 years.',
   formErrorNoMatchingDays: 'None of the chosen weekdays falls in this period.',
   formImpact: 'Impact on {year}: {before} to {after} half-days',
   formThreshold80: 'This entry takes you past 80% of your limit.',
@@ -138,5 +139,6 @@ export const en = {
   importEndBeforeStart: 'Entry {n} has an invalid date range.',
   importNoWeekdays: 'Entry {n} has invalid weekdays.',
   importBadHours: 'Entry {n} has invalid hours per day.',
+  importRangeTooLong: 'Entry {n} spans more than 3 years.',
   importNoMatchingDays: 'Entry {n} has no matching days.',
 } as const

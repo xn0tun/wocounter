@@ -28,6 +28,8 @@ export const ERRORS = {
         return t('importNoWeekdays', { n })
       case 'bad-hours':
         return t('importBadHours', { n })
+      case 'range-too-long':
+        return t('importRangeTooLong', { n })
       case 'no-matching-days':
         return t('importNoMatchingDays', { n })
     }
