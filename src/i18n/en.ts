@@ -22,7 +22,6 @@ export const en = {
   homeUsed: 'Used',
   homeLeft: 'Left',
   homeLimit: 'Limit',
-  homeOverLimit: 'You are over your limit by {n} days.',
   homeOverLimitDay: 'Over the limit by {n} day',
   homeOverLimitDays: 'Over the limit by {n} days',
   homeAddEntry: 'Add entry',

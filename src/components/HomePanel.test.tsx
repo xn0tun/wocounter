@@ -96,9 +96,34 @@ describe('ProgressBar', () => {
     expect(screen.queryByTestId('bar-added')).toBeNull()
   })
 
-  it('splits the added segment into yellow and red past the limit', () => {
+  const w = (id: string) => parseFloat(screen.getByTestId(id).style.width)
+
+  it('added within the limit is yellow only', () => {
+    render(<ProgressBar usedHalves={100} addedHalves={40} limitHalves={280} />)
+    expect(w('bar-used')).toBeCloseTo((100 / 280) * 100)
+    expect(w('bar-added')).toBeCloseTo((40 / 280) * 100)
+    expect(screen.queryByTestId('bar-over')).toBeNull()
+  })
+
+  it('added crossing the limit ends in red and never exceeds 100%', () => {
     render(<ProgressBar usedHalves={260} addedHalves={40} limitHalves={280} />)
-    expect(screen.getByTestId('bar-added')).toBeInTheDocument()
-    expect(screen.getByTestId('bar-over')).toBeInTheDocument()
+    expect(w('bar-used')).toBeCloseTo((260 / 280) * 100)
+    expect(w('bar-over')).toBeCloseTo((20 / 280) * 100)
+    expect(screen.queryByTestId('bar-added')).toBeNull()
+    expect(w('bar-used') + w('bar-over')).toBeLessThanOrEqual(100 + 1e-9)
+  })
+
+  it('keeps some yellow before the red tail when room allows', () => {
+    render(<ProgressBar usedHalves={200} addedHalves={100} limitHalves={280} />)
+    expect(w('bar-used') + w('bar-added') + w('bar-over')).toBeCloseTo(100)
+    expect(w('bar-over')).toBeCloseTo((20 / 280) * 100)
+    expect(w('bar-added')).toBeCloseTo((60 / 280) * 100) // red takes its width from yellow: 80 - 20
+  })
+
+  it('used already over the limit fills the bar without overflow', () => {
+    render(<ProgressBar usedHalves={300} addedHalves={10} limitHalves={280} />)
+    expect(w('bar-used')).toBe(100)
+    expect(screen.queryByTestId('bar-added')).toBeNull()
+    expect(screen.queryByTestId('bar-over')).toBeNull()
   })
 })

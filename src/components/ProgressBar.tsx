@@ -11,10 +11,13 @@ export default function ProgressBar({
   addedHalves?: number
   limitHalves: number
 }) {
+  const total = usedHalves + addedHalves
   const usedW = pct(usedHalves, limitHalves)
-  const addedW = Math.max(0, pct(usedHalves + addedHalves, limitHalves) - usedW)
-  // the part of the added segment beyond the limit is red; flex shrinking fits it into the bar
-  const overW = pct(Math.max(0, usedHalves + addedHalves - Math.max(limitHalves, usedHalves)), limitHalves)
+  const room = 100 - usedW // space left in the bar after the used fill
+  // red: the part of the added span past the limit; it is drawn as the tail of the
+  // added span, taking width from the yellow, so the three widths never exceed 100%
+  const overW = Math.min(pct(total - Math.max(limitHalves, usedHalves), limitHalves), room)
+  const addedW = Math.max(0, Math.min(pct(Math.min(total, limitHalves), limitHalves) - usedW, room - overW))
   return (
     <div className="progress" role="img" aria-label={t('progressLabel')}>
       <div className="progress-used" data-testid="bar-used" style={{ width: `${usedW}%` }} />
