@@ -79,4 +79,25 @@ describe('WhatIfPanel', () => {
       weekdays: [1, 2, 3, 4, 5], hoursPerDay: 4, employer: '',
     })
   })
+
+  it('warns at 95% but still shows Fits in yellow', () => {
+    setup(100)
+    set('From', '2026-06-01')
+    set('To', '2026-06-05')
+    expect(screen.getByText(/Fits/).className).toContain('whatif-result-yellow')
+    expect(screen.getByText(/past 95% of your limit for 2026/)).toBeTruthy()
+  })
+
+  it('has no warning note when far below the thresholds', () => {
+    setup()
+    set('From', '2026-07-01')
+    set('To', '2026-07-03')
+    expect(screen.queryByText(/past \d+% of your limit/)).toBeNull()
+    expect(screen.getByText(/Fits/).className).toContain('whatif-result-green')
+  })
+
+  it('shows no validation error while pristine', () => {
+    setup()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
 })

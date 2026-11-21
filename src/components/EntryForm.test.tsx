@@ -97,4 +97,21 @@ describe('EntryForm', () => {
     set('To', '2026-06-05')
     expect(screen.getByText(/past 95% of your limit for 2026/)).toBeTruthy()
   })
+
+  it('shows the impact per affected year for a range crossing New Year', () => {
+    setup()
+    set('From', '2026-12-28')
+    set('To', '2027-01-08')
+    expect(screen.getByText('Impact on 2026: 0 \u2192 4 of 140 days')).toBeTruthy()
+    expect(screen.getByText('Impact on 2027: 0 \u2192 6 of 140 days')).toBeTruthy()
+  })
+
+  it('shows no validation error while pristine', () => {
+    setup()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(save().disabled).toBe(true)
+    set('From', '2026-05-05')
+    set('To', '2026-05-04')
+    expect(screen.getByRole('alert')).toBeTruthy()
+  })
 })

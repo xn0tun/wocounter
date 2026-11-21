@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { t } from '../i18n'
 import type { Entry, EntryType } from '../domain/types'
 import { validateEntry, type DraftError } from '../domain/validate'
-import { simulate, thresholdsCrossed } from '../domain/whatif'
+import { simulate } from '../domain/whatif'
 import { formatDays, hoursToHalves } from '../domain/halves'
 import { WeekdayPicker } from './WeekdayPicker'
+import { impactNote } from './impactNote'
 
 type Props = {
   initial?: Entry
@@ -57,16 +58,7 @@ export function EntryForm({ initial, entries, limitHalves, onSave, onCancel }: P
   const impacts = errors.length === 0 ? simulate(entries, draft, limitHalves, initial?.id) : []
   const multiYear = impacts.length > 1
 
-  const notes = impacts.flatMap((i) => {
-    const prefix = multiYear ? t('formImpactYearPrefix', { year: i.year }) : ''
-    if (i.overByHalves > 0) {
-      return [{ red: true, key: `over-${i.year}`, text: prefix + t('overLimit', { n: formatDays(i.overByHalves) }) }]
-    }
-    const c = thresholdsCrossed(i.beforeHalves, i.afterHalves, i.limitHalves)
-    if (c.warn95) return [{ red: false, key: `95-${i.year}`, text: t('formImpactThreshold95', { year: i.year }) }]
-    if (c.warn80) return [{ red: false, key: `80-${i.year}`, text: t('formImpactThreshold80', { year: i.year }) }]
-    return []
-  })
+  const shownErrors = startDate === '' && endDate === '' ? errors.filter((e) => e !== 'bad-date') : errors
 
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault()
@@ -109,12 +101,25 @@ export function EntryForm({ initial, entries, limitHalves, onSave, onCancel }: P
         <input type="text" value={employer} onChange={(e) => setEmployer(e.target.value)} />
       </label>
       <p className="hint">{t('selfEmploymentHint')}</p>
-      {errors.map((e) => (
+      {shownErrors.map((e) => (
         <p key={e} className="form-error" role="alert">{t(ERROR_KEYS[e])}</p>
       ))}
-      {notes.map((n) => (
-        <p key={n.key} className={n.red ? 'impact impact-over' : 'impact impact-warn'}>{n.text}</p>
-      ))}
+      {impacts.map((i) => {
+        const note = impactNote(i, multiYear)
+        return (
+          <div key={i.year} className="impact">
+            <p className="impact-line">
+              {t('formImpact', {
+                year: i.year,
+                before: formatDays(i.beforeHalves),
+                after: formatDays(i.afterHalves),
+                limit: formatDays(i.limitHalves),
+              })}
+            </p>
+            {note && <p className={note.red ? 'impact-over' : 'impact-warn'}>{note.text}</p>}
+          </div>
+        )
+      })}
       <div className="form-actions">
         <button type="submit" disabled={errors.length > 0}>{t('formSave')}</button>
         <button type="button" onClick={onCancel}>{t('formCancel')}</button>

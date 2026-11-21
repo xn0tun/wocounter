@@ -77,7 +77,7 @@ export const en = {
   formErrorBadHours: 'Hours per day must be more than 0 and at most 24.',
   formErrorRangeTooLong: 'The period can span at most 3 years.',
   formErrorNoMatchingDays: 'None of the chosen weekdays falls in this period.',
-  formImpact: 'Impact on {year}: {before} to {after} half-days',
+  formImpact: 'Impact on {year}: {before} \u2192 {after} of {limit} days',
   formThreshold80: 'This entry takes you past 80% of your limit.',
   formThreshold95: 'This entry takes you past 95% of your limit.',
   formHoursHalfDay: '= half-day',

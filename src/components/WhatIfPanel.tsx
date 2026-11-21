@@ -6,6 +6,7 @@ import { simulate } from '../domain/whatif'
 import { yearStatus } from '../domain/calc'
 import { formatDays, hoursToHalves } from '../domain/halves'
 import { WeekdayPicker } from './WeekdayPicker'
+import { impactNote } from './impactNote'
 import ProgressBar from './ProgressBar'
 
 type Props = {
@@ -50,6 +51,7 @@ export function WhatIfPanel({ entries, limitHalves, onSaveAsEntry }: Props) {
     employer: '',
   }
   const errors = validateEntry(draft)
+  const shownErrors = startDate === '' && endDate === '' ? errors.filter((e) => e !== 'bad-date') : errors
   const impacts = errors.length === 0 ? simulate(entries, draft, limitHalves) : []
   const perDay = hoursToHalves(hoursNum) ?? 1
   const halves = hoursToHalves(hoursNum)
@@ -85,13 +87,14 @@ export function WhatIfPanel({ entries, limitHalves, onSaveAsEntry }: Props) {
       {halves !== null && (
         <p className="hours-hint">{t(halves === 1 ? 'formHoursHalfDay' : 'formHoursFullDay')}</p>
       )}
-      {errors.map((e) => (
+      {shownErrors.map((e) => (
         <p key={e} className="form-error" role="alert">{t(ERROR_KEYS[e])}</p>
       ))}
       {impacts.map((i) => {
         const over = i.overByHalves > 0
         const level = yearStatus(i.afterHalves, i.limitHalves).level
-        const cls = over ? 'red' : level === 'green' ? 'green' : 'yellow'
+        const note = impactNote(i, false)
+        const cls = over ? 'red' : note || level !== 'green' ? 'yellow' : 'green'
         return (
           <section key={i.year} className="whatif-year" aria-label={String(i.year)}>
             <h3>{i.year}</h3>
@@ -109,6 +112,7 @@ export function WhatIfPanel({ entries, limitHalves, onSaveAsEntry }: Props) {
                 ? t('overLimit', { n: formatDays(i.overByHalves) })
                 : t('whatIfFitsResult', { m: formatDays(i.remainingAfterHalves) })}
             </p>
+            {note && !over && <p className="impact-warn">{note.text}</p>}
           </section>
         )
       })}
