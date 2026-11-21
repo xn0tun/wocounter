@@ -68,7 +68,7 @@ export function EntryForm({ initial, entries, limitHalves, onSave, onCancel }: P
 
   return (
     <form className="entry-form" onSubmit={submit}>
-      <h2>{t(initial ? 'formEditTitle' : 'formAddTitle')}</h2>
+      <h2 id="entry-form-title">{t(initial ? 'formEditTitle' : 'formAddTitle')}</h2>
       <label>
         {t('formType')}
         <select value={type} onChange={(e) => setType(e.target.value as EntryType)}>

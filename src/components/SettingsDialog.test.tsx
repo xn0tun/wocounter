@@ -47,6 +47,9 @@ describe('SettingsDialog limit', () => {
     saveLimit()
     expect(onSetLimit).toHaveBeenCalledWith(150)
     expect(screen.queryByText('Enter a whole number from 1 to 366.')).toBeNull()
+    expect(screen.getByRole('status').textContent).toBe('Limit saved.')
+    fireEvent.change(limitInput(), { target: { value: '151' } })
+    expect(screen.queryByRole('status')).toBeNull()
   })
 })
 
@@ -60,18 +63,30 @@ describe('SettingsDialog misc', () => {
 })
 
 describe('SettingsDialog export', () => {
-  it('downloads a named file via an object URL and revokes it', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('downloads from an attached anchor and revokes the object URL later', () => {
+    vi.useFakeTimers()
     const create = vi.fn(() => 'blob:x')
     const revoke = vi.fn()
-    Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke })
+    vi.stubGlobal('URL', { createObjectURL: create, revokeObjectURL: revoke })
     let name = ''
+    let attached = false
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
       name = this.download
+      attached = document.body.contains(this)
     })
     setup()
     fireEvent.click(screen.getByRole('button', { name: 'Export JSON' }))
     expect(create).toHaveBeenCalledTimes(1)
     expect(name).toMatch(/^wocounter-\d{4}-\d{2}-\d{2}\.json$/)
+    expect(attached).toBe(true)
+    expect(document.querySelector('a[download]')).toBeNull()
+    expect(revoke).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1000)
     expect(revoke).toHaveBeenCalledWith('blob:x')
   })
 })
@@ -101,5 +116,7 @@ describe('SettingsDialog import', () => {
     const input = chooseFile(serializeState(incoming))
     await waitFor(() => expect(onImport).toHaveBeenCalledWith(incoming))
     expect(input.value).toBe('')
+    expect((await screen.findByRole('status')).textContent).toBe('Data imported.')
+    expect(limitInput().value).toBe('100')
   })
 })

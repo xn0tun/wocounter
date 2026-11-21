@@ -86,11 +86,13 @@ describe('useAppState', () => {
     expect(s.getItem('wocounter:v1:backup')).toBe('{broken')
     expect(s.getItem(STORAGE_KEY)).toBe('{broken')
     expect(result.current.state.entries).toEqual([])
+    expect(result.current.recoveredFromCorrupt).toBe(true)
   })
 
   it('does not write a backup for valid or missing data', () => {
     const s = memory()
-    renderHook(() => useAppState(s))
+    const { result } = renderHook(() => useAppState(s))
     expect(s.getItem('wocounter:v1:backup')).toBeNull()
+    expect(result.current.recoveredFromCorrupt).toBe(false)
   })
 })

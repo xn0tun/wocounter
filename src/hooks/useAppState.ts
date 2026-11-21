@@ -36,25 +36,34 @@ function newId(): string {
 }
 
 // Keep a corrupt record out of harm's way before the first save can overwrite it.
-function backupIfCorrupt(storage: Storage): void {
+// Returns true when stored data was unreadable.
+function backupIfCorrupt(storage: Storage): boolean {
+  let raw: string | null
   try {
-    const raw = storage.getItem(STORAGE_KEY)
-    if (raw !== null && !parseState(raw).ok) storage.setItem(BACKUP_KEY, raw)
+    raw = storage.getItem(STORAGE_KEY)
+  } catch {
+    return false
+  }
+  if (raw === null || parseState(raw).ok) return false
+  try {
+    storage.setItem(BACKUP_KEY, raw)
   } catch {
     // ignore: backup is best effort
   }
+  return true
 }
 
 export function useAppState(storage?: Storage) {
   const storageRef = useRef<Storage | null>(null)
   const stateRef = useRef<AppState | null>(null)
   const [, setVersion] = useState(0)
+  const recoveredRef = useRef(false)
   const [saveFailed, setSaveFailed] = useState(false)
 
   if (storageRef.current === null) {
     const s = storage ?? defaultStorage()
     storageRef.current = s
-    backupIfCorrupt(s)
+    recoveredRef.current = backupIfCorrupt(s)
     stateRef.current = loadState(s)
   }
 
@@ -87,5 +96,5 @@ export function useAppState(storage?: Storage) {
   )
   const replaceState = useCallback((s: AppState) => commit(s), [commit])
 
-  return { state: stateRef.current!, saveFailed, addEntry, updateEntry, deleteEntry, setLimitDays, replaceState }
+  return { state: stateRef.current!, saveFailed, recoveredFromCorrupt: recoveredRef.current, addEntry, updateEntry, deleteEntry, setLimitDays, replaceState }
 }

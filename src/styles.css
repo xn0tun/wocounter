@@ -72,15 +72,20 @@ button.link-button { border: 0; background: none; color: inherit; text-decoratio
   .home { max-width: 480px; margin: 0 auto; }
 }
 
-.entry-form { display: flex; flex-direction: column; gap: 12px; }
-.entry-form label, .entry-form .field { display: flex; flex-direction: column; gap: 4px; }
-.entry-form input, .entry-form select { min-height: 44px; font: inherit; }
+.entry-form, .whatif, .settings form { display: flex; flex-direction: column; gap: 12px; }
+.entry-form label, .entry-form .field, .whatif label, .whatif .field, .settings label { display: flex; flex-direction: column; gap: 4px; }
+.entry-form input, .entry-form select, .whatif input, .whatif select, .settings input[type='number'] { min-height: 44px; font: inherit; }
 .weekday-picker { display: flex; gap: 6px; }
 .weekday { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; font: inherit; }
 .weekday.on { background: var(--green); color: #fff; }
 .hours-hint, .hint { margin: 0; color: var(--muted); font-size: 0.85rem; }
 .form-error, .impact-over { margin: 0; color: var(--red); }
-.impact-warn { margin: 0; color: var(--yellow); }
+.impact-warn { margin: 0; color: #8a6400; }
+.impact { margin: 0; }
+.impact p { margin: 0; }
+.status-ok { margin: 0; color: var(--green); font-weight: 600; }
+.notice { margin: 0; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.history h2 { margin: 16px 0 0; font-size: 1.1rem; }
 .form-actions { display: flex; gap: 8px; }
 .form-actions button, .history-actions button { min-height: 44px; padding: 0 16px; }
 
@@ -97,10 +102,10 @@ button.link-button { border: 0; background: none; color: inherit; text-decoratio
 .whatif-year { margin: 12px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .whatif-year h3 { margin: 0; }
 .whatif-result { margin: 0; padding: 8px 12px; border-radius: 6px; font-weight: 600; border: 2px solid var(--green); }
-.whatif-result-yellow { border-color: var(--yellow); }
-.whatif-result-red { border-color: var(--red); color: var(--red); }
+.whatif-result-green { background: #e8f6ee; }
+.whatif-result-yellow { border-color: var(--yellow); background: #fff6dd; }
+.whatif-result-red { border-color: var(--red); color: var(--red); background: #fdeaea; }
 .settings { display: flex; flex-direction: column; gap: 12px; }
-.settings form { display: flex; flex-direction: column; gap: 8px; }
 .settings-data { display: flex; flex-direction: column; gap: 8px; }
 .settings-data button { min-height: 44px; padding: 0 16px; }
 

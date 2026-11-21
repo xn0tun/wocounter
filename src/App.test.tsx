@@ -59,8 +59,36 @@ describe('App', () => {
     render(<App storage={memStorage(true)} />)
     fireEvent.click(screen.getByRole('button', { name: 'Add entry' }))
     fireEvent.change(screen.getByLabelText('From'), { target: { value: `${todayISO().slice(0, 4)}-01-05` } })
+    for (const day of ['Saturday', 'Sunday']) fireEvent.click(screen.getByRole('button', { name: day }))
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     expect(screen.getByRole('alert').textContent).toBe('Could not save to this browser. Export your data.')
+  })
+
+  it('names the entry sheet by its heading', () => {
+    render(<App storage={memStorage()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Add entry' }))
+    expect(screen.getByRole('dialog', { name: 'Add entry' })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('tells the user when stored data was unreadable', () => {
+    const s = memStorage()
+    s.setItem('wocounter:v1', '{broken')
+    render(<App storage={s} />)
+    expect(screen.getByRole('status').textContent).toBe(
+      'Your saved data could not be read. A copy was kept in this browser; your list starts empty.',
+    )
+  })
+
+  it('shows no recovery notice for a clean start', () => {
+    render(<App storage={memStorage()} />)
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('shows a History heading', () => {
+    render(<App storage={memStorage()} />)
+    fireEvent.click(screen.getAllByRole('button', { name: 'History' })[0])
+    expect(screen.getByRole('heading', { name: 'History' })).toBeTruthy()
   })
 
   it('opens settings from the gear button', () => {

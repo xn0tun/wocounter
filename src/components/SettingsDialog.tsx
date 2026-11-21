@@ -18,14 +18,17 @@ function download(text: string, name: string) {
   const a = document.createElement('a')
   a.href = url
   a.download = name
+  document.body.append(a)
   a.click()
-  URL.revokeObjectURL(url)
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export function SettingsDialog({ state, onSetLimit, onImport, onClose }: Props) {
   const [limit, setLimit] = useState(String(state.settings.limitDays))
   const [limitError, setLimitError] = useState(false)
   const [importError, setImportError] = useState('')
+  const [status, setStatus] = useState<'' | 'limit' | 'import'>('')
 
   const limitNum = limit.trim() === '' ? NaN : Number(limit)
   const valid = isValidLimit(limitNum)
@@ -34,10 +37,12 @@ export function SettingsDialog({ state, onSetLimit, onImport, onClose }: Props) 
     ev.preventDefault()
     if (!valid) {
       setLimitError(true)
+      setStatus('')
       return
     }
     setLimitError(false)
     onSetLimit(limitNum)
+    setStatus('limit')
   }
 
   const onFile = async (ev: React.ChangeEvent<HTMLInputElement>) => {
@@ -49,10 +54,16 @@ export function SettingsDialog({ state, onSetLimit, onImport, onClose }: Props) 
     const result = parseState(text)
     if (!result.ok) {
       setImportError(result.error)
+      setStatus('')
       return
     }
     setImportError('')
-    if (window.confirm(t('settingsImportConfirm'))) onImport(result.state)
+    if (window.confirm(t('settingsImportConfirm'))) {
+      onImport(result.state)
+      setLimit(String(result.state.settings.limitDays))
+      setLimitError(false)
+      setStatus('import')
+    }
   }
 
   return (
@@ -61,7 +72,7 @@ export function SettingsDialog({ state, onSetLimit, onImport, onClose }: Props) 
       <form onSubmit={submit}>
         <label>
           {t('settingsLimit')}
-          <input type="number" step="1" value={limit} onChange={(e) => setLimit(e.target.value)} />
+          <input type="number" step="1" value={limit} onChange={(e) => { setLimit(e.target.value); setStatus('') }} />
         </label>
         {valid && <p className="hours-hint">{t('settingsHalfDays', { n: limitNum * 2 })}</p>}
         <p className="hint">{t('settingsLimitHint')}</p>
@@ -69,6 +80,7 @@ export function SettingsDialog({ state, onSetLimit, onImport, onClose }: Props) 
         <div className="form-actions">
           <button type="submit">{t('settingsSave')}</button>
         </div>
+        {status === 'limit' && <p className="status-ok" role="status">{t('settingsLimitSaved')}</p>}
       </form>
       <div className="settings-data">
         <button type="button" onClick={() => download(serializeState(state), exportFileName(todayISO()))}>
@@ -78,6 +90,7 @@ export function SettingsDialog({ state, onSetLimit, onImport, onClose }: Props) 
           {t('settingsImport')}
           <input type="file" accept="application/json,.json" onChange={onFile} />
         </label>
+        {status === 'import' && <p className="status-ok" role="status">{t('settingsImportDone')}</p>}
         {importError && <p className="form-error" role="alert">{importError}</p>}
       </div>
       <p className="hint">{t('selfEmploymentHint')}</p>

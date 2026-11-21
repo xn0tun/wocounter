@@ -7,6 +7,7 @@ export const en = {
   overLimit: 'This would exceed your limit by {n} days. You need consent from the Ausländerbehörde.',
   forecastInsufficient: 'Not enough data for a forecast',
   selfEmploymentHint: 'Self-employment and freelance work need a separate permit and are not tracked here.',
+  recoveredNotice: 'Your saved data could not be read. A copy was kept in this browser; your list starts empty.',
   saveFailed: 'Could not save to this browser. Export your data.',
 
   // navigation
@@ -31,14 +32,11 @@ export const en = {
   progressLabel: 'Share of the yearly limit',
   disclaimerReadMore: 'Read more',
   disclaimerShowLess: 'Show less',
-  warning80: 'You have used 80% of your limit.',
-  warning95: 'You have used 95% of your limit.',
-  halfDaysUnit: '{n} half-days',
-  daysUnit: '{n} days',
 
   // forecast
   forecastTitle: 'Forecast',
   forecastNone: 'No work logged yet',
+  forecastNoneYet: 'No work done yet this year',
   forecastBeyondYear: 'The limit should last until the end of the year',
   forecastDate: 'At this pace the limit runs out around {date}',
   monthNames: 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec',
@@ -56,9 +54,7 @@ export const en = {
   historyEdit: 'Edit',
   historyDelete: 'Delete',
   historyDeleteConfirm: 'Delete this entry?',
-  historyCounted: '{n} days counted',
   historyNotCounted: 'Not counted',
-  historyYearTotal: '{year}: {n} days',
 
   // entry form
   formAddTitle: 'Add entry',
@@ -78,8 +74,6 @@ export const en = {
   formErrorRangeTooLong: 'The period can span at most 3 years.',
   formErrorNoMatchingDays: 'None of the chosen weekdays falls in this period.',
   formImpact: 'Impact on {year}: {before} \u2192 {after} of {limit} days',
-  formThreshold80: 'This entry takes you past 80% of your limit.',
-  formThreshold95: 'This entry takes you past 95% of your limit.',
   formHoursHalfDay: '= half-day',
   formHoursFullDay: '= full day',
   formImpactThreshold80: 'This takes you past 80% of your limit for {year}.',
@@ -103,11 +97,6 @@ export const en = {
   // what if
   whatIfTitle: 'What if',
   whatIfIntro: 'Plan a period and see how it changes your count. Nothing is saved.',
-  whatIfNow: 'Now',
-  whatIfAfter: 'After',
-  whatIfFits: 'This fits within your limit. {n} days would be left.',
-  whatIfFitsExact: 'This uses exactly your limit. 0 days would be left.',
-  whatIfAddToHistory: 'Add to history',
   whatIfSaveAsEntry: 'Save as entry',
   whatIfDaysAdded: '{n} working days added',
   whatIfNowAfter: 'now {a} \u2192 after {b} of {limit} days',
@@ -124,6 +113,7 @@ export const en = {
   settingsImport: 'Import JSON',
   settingsImportConfirm: 'Replace all current data?',
   settingsImportDone: 'Data imported.',
+  settingsLimitSaved: 'Limit saved.',
   settingsClose: 'Close',
 
   // import errors

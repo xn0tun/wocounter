@@ -69,6 +69,12 @@ describe('HomePanel', () => {
     expect(screen.getByText('No work logged yet')).toBeInTheDocument()
   })
 
+  it('says no work done yet when only future entries exist', () => {
+    renderHome([EXTRA_DAY], 140, '2026-05-15')
+    expect(screen.getByText('No work done yet this year')).toBeInTheDocument()
+    expect(screen.queryByText('No work logged yet')).toBeNull()
+  })
+
   it('calls onAdd', () => {
     const onAdd = renderHome([BASE])
     fireEvent.click(screen.getByRole('button', { name: 'Add entry' }))

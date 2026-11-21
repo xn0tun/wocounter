@@ -33,7 +33,14 @@ function costHalves(e: Entry): number {
 type Props = { entries: Entry[]; onEdit: (id: string) => void; onDelete: (id: string) => void }
 
 export function HistoryList({ entries, onEdit, onDelete }: Props) {
-  if (entries.length === 0) return <p className="history-empty">{t('historyEmpty')}</p>
+  if (entries.length === 0) {
+    return (
+      <div className="history">
+        <h2>{t('historyTitle')}</h2>
+        <p className="history-empty">{t('historyEmpty')}</p>
+      </div>
+    )
+  }
 
   const sorted = [...entries].sort((a, b) => (a.startDate < b.startDate ? 1 : a.startDate > b.startDate ? -1 : 0))
   const groups: { key: string; heading: string; rows: Entry[] }[] = []
@@ -46,6 +53,7 @@ export function HistoryList({ entries, onEdit, onDelete }: Props) {
 
   return (
     <div className="history">
+      <h2>{t('historyTitle')}</h2>
       {groups.map((g) => (
         <section key={g.key} className="history-group">
           <h3>{g.heading}</h3>

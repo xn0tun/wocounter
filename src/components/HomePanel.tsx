@@ -13,11 +13,11 @@ function formatDate(iso: ISODate): string {
   return `${p.d} ${t('monthNames').split(',')[p.m - 1]} ${p.y}`
 }
 
-function forecastText(f: Forecast): string {
+function forecastText(f: Forecast, usedThisYear: number): string {
   switch (f.kind) {
     case 'exhausted': return t('forecastExhausted')
     case 'insufficient': return t('forecastInsufficient')
-    case 'none': return t('forecastNone')
+    case 'none': return t(usedThisYear > 0 ? 'forecastNoneYet' : 'forecastNone')
     case 'beyond-year': return t('forecastBeyondYear')
     case 'date': return t('forecastDate', { date: formatDate(f.date) })
   }
@@ -69,7 +69,7 @@ export default function HomePanel({
       </div>
       <p className="forecast">
         <strong>{t('forecastTitle')}: </strong>
-        {forecastText(f)}
+        {forecastText(f, used)}
       </p>
       <button type="button" className="primary" onClick={onAdd}>
         {t('homeAddEntry')}

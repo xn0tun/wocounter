@@ -29,7 +29,7 @@ function Modal({ onClose, children }: { onClose: () => void; children: ReactNode
 }
 
 export default function App({ storage }: { storage?: Storage } = {}) {
-  const { state, saveFailed, addEntry, updateEntry, deleteEntry, setLimitDays, replaceState } = useAppState(storage)
+  const { state, saveFailed, recoveredFromCorrupt, addEntry, updateEntry, deleteEntry, setLimitDays, replaceState } = useAppState(storage)
   const [view, setView] = useState<View>('home')
   const [editing, setEditing] = useState<Editing>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -56,6 +56,11 @@ export default function App({ storage }: { storage?: Storage } = {}) {
       {saveFailed && (
         <p className="banner" role="alert">
           {t('saveFailed')}
+        </p>
+      )}
+      {recoveredFromCorrupt && (
+        <p className="notice" role="status">
+          {t('recoveredNotice')}
         </p>
       )}
       <main className="app-main">
@@ -102,7 +107,7 @@ export default function App({ storage }: { storage?: Storage } = {}) {
       </nav>
       {editing && (
         <Modal onClose={closeEditing}>
-          <div className="sheet" role="dialog" aria-modal="true">
+          <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="entry-form-title">
             <EntryForm
               initial={editing.mode === 'edit' ? editing.entry : undefined}
               entries={state.entries}
@@ -122,10 +127,7 @@ export default function App({ storage }: { storage?: Storage } = {}) {
           <SettingsDialog
             state={state}
             onSetLimit={setLimitDays}
-            onImport={(s) => {
-              replaceState(s)
-              closeSettings()
-            }}
+            onImport={replaceState}
             onClose={closeSettings}
           />
         </Modal>
