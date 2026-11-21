@@ -126,4 +126,11 @@ describe('ProgressBar', () => {
     expect(screen.queryByTestId('bar-added')).toBeNull()
     expect(screen.queryByTestId('bar-over')).toBeNull()
   })
+
+  it('colours the used fill red once usage is over the limit', () => {
+    const { rerender } = render(<ProgressBar usedHalves={280} limitHalves={280} />)
+    expect(screen.getByTestId('bar-used').className).not.toContain('progress-used-over')
+    rerender(<ProgressBar usedHalves={300} limitHalves={280} />)
+    expect(screen.getByTestId('bar-used').className).toContain('progress-used-over')
+  })
 })

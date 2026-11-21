@@ -20,7 +20,7 @@ export default function ProgressBar({
   const addedW = Math.max(0, Math.min(pct(Math.min(total, limitHalves), limitHalves) - usedW, room - overW))
   return (
     <div className="progress" role="img" aria-label={t('progressLabel')}>
-      <div className="progress-used" data-testid="bar-used" style={{ width: `${usedW}%` }} />
+      <div className={usedHalves > limitHalves ? 'progress-used progress-used-over' : 'progress-used'} data-testid="bar-used" style={{ width: `${usedW}%` }} />
       {addedW > 0 && <div className="progress-added" data-testid="bar-added" style={{ width: `${addedW}%` }} />}
       {overW > 0 && <div className="progress-over" data-testid="bar-over" style={{ width: `${overW}%` }} />}
       <span className="progress-marker" data-testid="marker-80" style={{ left: '80%' }} />

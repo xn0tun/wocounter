@@ -105,6 +105,10 @@ export const en = {
   whatIfFits: 'This fits within your limit. {n} days would be left.',
   whatIfFitsExact: 'This uses exactly your limit. 0 days would be left.',
   whatIfAddToHistory: 'Add to history',
+  whatIfSaveAsEntry: 'Save as entry',
+  whatIfDaysAdded: '{n} working days added',
+  whatIfNowAfter: 'now {a} \u2192 after {b} of {limit} days',
+  whatIfFitsResult: 'Fits \u2713 {m} full days left after',
 
   // settings
   settingsTitle: 'Settings',
