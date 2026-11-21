@@ -1,3 +1,4 @@
+import { en, t } from '../i18n'
 import type { ISODate } from '../domain/dates'
 import { validateEntry, type DraftError } from '../domain/validate'
 import { DEFAULT_LIMIT_DAYS, type AppState, type Entry, type EntryType } from '../domain/types'
@@ -9,26 +10,26 @@ export type ParseResult = { ok: true; state: AppState } | { ok: false; error: st
 const ENTRY_TYPES: readonly EntryType[] = ['work', 'voluntary_internship', 'mandatory_internship', 'university_assistant']
 
 export const ERRORS = {
-  notJson: 'The file is not valid JSON.',
-  notObject: 'The file is not a wocounter export.',
-  version: 'Unsupported data version.',
-  settings: 'Settings are missing or invalid.',
-  limitDays: 'The day limit must be a whole number from 1 to 366.',
-  entries: 'The entry list is missing or invalid.',
-  entry: (n: number) => `Entry ${n} is malformed.`,
-  duplicateId: (n: number) => `Entry ${n} has a duplicate id.`,
+  notJson: en.importNotJson,
+  notObject: en.importNotObject,
+  version: en.importVersion,
+  settings: en.importSettings,
+  limitDays: en.importLimitDays,
+  entries: en.importEntries,
+  entry: (n: number) => t('importEntry', { n }),
+  duplicateId: (n: number) => t('importDuplicateId', { n }),
   draft: (n: number, code: DraftError) => {
     switch (code) {
       case 'bad-date':
-        return `Entry ${n} has an invalid date.`
+        return t('importBadDate', { n })
       case 'end-before-start':
-        return `Entry ${n} has an invalid date range.`
+        return t('importEndBeforeStart', { n })
       case 'no-weekdays':
-        return `Entry ${n} has invalid weekdays.`
+        return t('importNoWeekdays', { n })
       case 'bad-hours':
-        return `Entry ${n} has invalid hours per day.`
+        return t('importBadHours', { n })
       case 'no-matching-days':
-        return `Entry ${n} has no matching days.`
+        return t('importNoMatchingDays', { n })
     }
   },
 }
