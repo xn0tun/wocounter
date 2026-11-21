@@ -11,9 +11,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 There is no linter configured.
 
+Tests: vitest globals are off (import `describe`/`it`/`expect` from `vitest`); RTL cleanup is wired manually in `src/test-setup.ts`.
+
 ## What this is
 
-Work-Day Tracker: a client-only app for non-EU students in Germany (§16b) to track worked days against the yearly limit (default 140 days = 280 half-days). No backend; data lives in `localStorage`. It is a personal log, never a legal verdict (keep the disclaimer and avoid "you are legally fine" wording). Full design and rules: `docs/superpowers/specs/2026-11-21-wocounter-design.md`; the implementation plan is in `docs/superpowers/plans/`.
+Work-Day Tracker: a client-only app for non-EU students in Germany (§16b) to track worked days against the yearly limit (default 140 days = 280 half-days). No backend; data lives in `localStorage`. It is a personal log, never a legal verdict (keep the disclaimer and avoid "you are legally fine" wording). Full design and rules: `docs/superpowers/specs/2026-11-21-wocounter-design.md`; the implementation plan is in `docs/superpowers/plans/`. `dist/` and `.superpowers/` (agent planning artifacts) are gitignored.
 
 ## Architecture
 
