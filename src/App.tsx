@@ -63,7 +63,7 @@ export default function App({ storage }: { storage?: Storage } = {}) {
           <HomePanel entries={state.entries} limitDays={limitDays} today={todayISO()} onAdd={() => setEditing({ mode: 'add' })} />
         </div>
         <div className="col-right">
-          <div className="tabs" role="group" aria-label="Sections">
+          <div className="tabs" role="group" aria-label={t('navSections')}>
             <button type="button" aria-pressed={!rightIsWhatIf} onClick={() => setView('history')}>
               {t('navHistory')}
             </button>
@@ -93,7 +93,7 @@ export default function App({ storage }: { storage?: Storage } = {}) {
         </div>
       </main>
       <Disclaimer />
-      <nav className="bottom-nav" aria-label="Main">
+      <nav className="bottom-nav" aria-label={t('navMain')}>
         {navItems.map(([v, label]) => (
           <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>
             {label}

@@ -14,6 +14,8 @@ export const en = {
   navHistory: 'History',
   navWhatIf: 'What if',
   navSettings: 'Settings',
+  navSections: 'Sections',
+  navMain: 'Main',
 
   // home
   homeYearTitle: 'Days left in {year}',
